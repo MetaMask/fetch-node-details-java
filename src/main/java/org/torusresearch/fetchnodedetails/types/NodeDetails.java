@@ -15,12 +15,17 @@ public class NodeDetails implements Serializable {
     private TorusNodePub[] torusNodePub;
     private Boolean updated = false;
 
-    public NodeDetails() {
-    }
+    public NodeDetails() {}
 
-    public NodeDetails(String _currentEpoch, String[] _torusNodeEndpoints,
-                       String[] _torusNodeSSSEndpoints, String[] _torusNodeRSSEndpoints, String[] _torusNodeTSSEndpoints,
-                       BigInteger[] _torusIndexes, TorusNodePub[] _torusNodePub, Boolean _updated) {
+    public NodeDetails(
+            String _currentEpoch,
+            String[] _torusNodeEndpoints,
+            String[] _torusNodeSSSEndpoints,
+            String[] _torusNodeRSSEndpoints,
+            String[] _torusNodeTSSEndpoints,
+            BigInteger[] _torusIndexes,
+            TorusNodePub[] _torusNodePub,
+            Boolean _updated) {
         this.currentEpoch = _currentEpoch;
         this.torusNodeEndpoints = _torusNodeEndpoints.clone();
         this.torusNodeSSSEndpoints = _torusNodeSSSEndpoints.clone();
@@ -97,16 +102,25 @@ public class NodeDetails implements Serializable {
 
     @Override
     public String toString() {
-        return "NodeDetails{" +
-                "currentEpoch='" + currentEpoch + '\'' +
-                ", torusNodeEndpoints=" + Arrays.toString(torusNodeEndpoints) +
-                ", torusNodeSSSEndpoints=" + Arrays.toString(torusNodeSSSEndpoints) +
-                ", torusNodeRSSEndpoints=" + Arrays.toString(torusNodeRSSEndpoints) +
-                ", torusNodeTSSEndpoints=" + Arrays.toString(torusNodeTSSEndpoints) +
-                ", torusIndexes=" + Arrays.toString(torusIndexes) +
-                ", torusNodePub=" + Arrays.toString(torusNodePub) +
-                ", updated=" + updated +
-                '}';
+        return "NodeDetails{"
+                + "currentEpoch='"
+                + currentEpoch
+                + '\''
+                + ", torusNodeEndpoints="
+                + Arrays.toString(torusNodeEndpoints)
+                + ", torusNodeSSSEndpoints="
+                + Arrays.toString(torusNodeSSSEndpoints)
+                + ", torusNodeRSSEndpoints="
+                + Arrays.toString(torusNodeRSSEndpoints)
+                + ", torusNodeTSSEndpoints="
+                + Arrays.toString(torusNodeTSSEndpoints)
+                + ", torusIndexes="
+                + Arrays.toString(torusIndexes)
+                + ", torusNodePub="
+                + Arrays.toString(torusNodePub)
+                + ", updated="
+                + updated
+                + '}';
     }
 
     @Override
@@ -114,12 +128,14 @@ public class NodeDetails implements Serializable {
         if (this == o) return true;
         if (!(o instanceof NodeDetails)) return false;
         NodeDetails that = (NodeDetails) o;
-        return Objects.equals(getCurrentEpoch(), that.getCurrentEpoch()) && Arrays.equals(getTorusNodeEndpoints(), that.getTorusNodeEndpoints())
+        return Objects.equals(getCurrentEpoch(), that.getCurrentEpoch())
+                && Arrays.equals(getTorusNodeEndpoints(), that.getTorusNodeEndpoints())
                 && Arrays.equals(getTorusNodeSSSEndpoints(), that.getTorusNodeSSSEndpoints())
                 && Arrays.equals(getTorusNodeRSSEndpoints(), that.getTorusNodeRSSEndpoints())
                 && Arrays.equals(getTorusNodeTSSEndpoints(), that.getTorusNodeTSSEndpoints())
-                && Arrays.equals(getTorusIndexes(), that.getTorusIndexes()) &&
-                Arrays.equals(getTorusNodePub(), that.getTorusNodePub()) && Objects.equals(getUpdated(), that.getUpdated());
+                && Arrays.equals(getTorusIndexes(), that.getTorusIndexes())
+                && Arrays.equals(getTorusNodePub(), that.getTorusNodePub())
+                && Objects.equals(getUpdated(), that.getUpdated());
     }
 
     @Override

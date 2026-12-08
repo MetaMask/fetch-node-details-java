@@ -1,28 +1,35 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
+    id 'checkstyle'
+    alias(libs.plugins.spotless)
 }
 
-group 'org.torusresearch'
-version '1.0.10'
+group = 'org.torusresearch'
+version = '6.0.0'
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withSourcesJar()
+}
 
 repositories {
     mavenCentral()
-    maven {
-        url "https://jitpack.io"
-    }
+}
+
+dependencyLocking {
+    lockAllConfigurations()
 }
 
 dependencies {
-    implementation 'com.squareup.okhttp3:okhttp:4.9.3'
-    implementation 'com.google.code.gson:gson:2.9.0'
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
-    testImplementation 'org.slf4j:slf4j-simple:1.7.36'
-    testImplementation 'com.google.code.gson:gson:2.8.6'
+    implementation libs.okhttp
+    implementation libs.gson
+    testImplementation libs.junit.jupiter.api
+    testRuntimeOnly libs.junit.jupiter.engine
+    testRuntimeOnly libs.junit.platform.launcher
+    testImplementation libs.slf4j.simple
 }
 
 test {
@@ -30,19 +37,36 @@ test {
 }
 
 // We don't want any compiler warnings
-compileJava {
-    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
-}
-compileTestJava {
-    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
 }
 
-afterEvaluate {
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                from components.java
-            }
+spotless {
+    java {
+        googleJavaFormat(libs.versions.googleJavaFormat.get()).aosp()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+checkstyle {
+    toolVersion = libs.versions.checkstyle.get()
+    configFile = file('config/checkstyle/checkstyle.xml')
+    maxWarnings = 0
+}
+
+// Checkstyle 14.x requires Java 21 to run; keep the library toolchain on 17.
+tasks.withType(Checkstyle).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
         }
     }
 }

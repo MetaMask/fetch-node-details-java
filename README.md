@@ -1,41 +1,56 @@
 # Fetch-Node-Details-Java
 
-[![](https://jitpack.io/v/org.torusresearch/fetch-node-details-java.svg)](https://jitpack.io/#org.torusresearch/fetch-node-details-java)
+[![](https://jitpack.io/v/MetaMask/fetch-node-details-java.svg)](https://jitpack.io/#MetaMask/fetch-node-details-java)
 
 ## Introduction
 
-Use this package to fetches details about Torus nodes, from a specified Smart Contract that holds details about the list of nodes & network.
-This will dynamically get updates about the node list, allowing the front end to continue querying the different set of nodes after migrations.
+Use this package to fetch details about Web3Auth / Torus nodes dynamically from the FND service, with local fallback configuration for supported networks.
 
-This utility library serves to find the endpoints and public keys associated
-with the current set of qualified nodes, which are used for key lookups, key
-assignments, and key retrievals by other dependent libraries.
+This utility library serves to find the endpoints and public keys associated with the current set of qualified nodes, which are used for key lookups, key assignments, and key retrievals by other dependent libraries.
 
-README.md
 ## Features
-- Multi network support
+- Multi-network support (Sapphire Mainnet, Sapphire Devnet, and legacy networks)
 - Caching
-- Follows kotlin naming conventions
-- Exposes underlying web3j implementation
-- All API's return `CompletableFutures`
+- Follows Kotlin/Java naming conventions
+- All APIs return `CompletableFuture`
 
 ## Getting Started
 
-Typically your application should depend on release versions of fetch-node-details, but you may also use snapshot dependencies for early access to features and fixes, refer to the Snapshot Dependencies section.
-This project uses [jitpack](https://jitpack.io/docs/) for release management
+Typically your application should depend on release versions of `fetch-node-details-java`.
+This project uses [JitPack](https://jitpack.io/docs/) for release management.
 
 Add the relevant dependency to your project:
 
 ```groovy
 repositories {
-        maven { url "https://jitpack.io" }
-   }
-   dependencies {
-         implementation 'org.torusresearch:fetch-node-details-java:3.0.0'
-   }
+    maven { url "https://jitpack.io" }
+}
+dependencies {
+    implementation 'com.github.MetaMask:fetch-node-details-java:6.0.0'
+}
 ```
 
 ## Requirements
 
-- Android - API level 24
-- Java 8 / 1.8
+- Android - API level 24+
+- Java 17
+
+## Development
+
+```bash
+# Format code
+./gradlew spotlessApply
+
+# Build, lint (Spotless + Checkstyle), and run unit tests
+./gradlew check
+
+# Update dependency lockfile after changing dependencies
+./gradlew dependencies --write-locks
+```
+
+## Release Procedure
+
+1. Update `version` in `build.gradle`, `README.md`, and `CHANGELOG.md`.
+2. Open a PR and ensure CI (`./gradlew check`) passes.
+3. Merge to `master`, create and push a git tag matching `version` (e.g., `git tag 6.0.1 && git push origin 6.0.1`).
+4. Create a GitHub Release for the tag so JitPack builds and publishes the artifact.

@@ -1,11 +1,9 @@
 package org.torusresearch.fetchnodedetailstest.config;
 
 import com.google.gson.Gson;
-
-import org.torusresearch.fetchnodedetails.types.NodeDetails;
-
 import java.io.FileReader;
 import java.io.Reader;
+import org.torusresearch.fetchnodedetails.types.NodeDetails;
 
 public class Config {
     public static NodeDetails MAINNET;
