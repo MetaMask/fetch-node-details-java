@@ -4,7 +4,7 @@ gson = "2.11.0"
 junit = "5.11.4"
 slf4j = "2.0.16"
 spotless = "6.25.0"
-checkstyle = "10.21.1"
+checkstyle = "14.5.0"
 googleJavaFormat = "1.25.2"
 
 [libraries]

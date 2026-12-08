@@ -56,6 +56,13 @@ checkstyle {
     maxWarnings = 0
 }
 
+// Checkstyle 14.x requires Java 21 to run; keep the library toolchain on 17.
+tasks.withType(Checkstyle).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
 publishing {
     publications {
         mavenJava(MavenPublication) {
