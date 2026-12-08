@@ -21,10 +21,7 @@ public class TorusNodePub {
 
     @Override
     public String toString() {
-        return "TorusNodePub{" +
-                "X='" + X + '\'' +
-                ", Y='" + Y + '\'' +
-                '}';
+        return "TorusNodePub{" + "X='" + X + '\'' + ", Y='" + Y + '\'' + '}';
     }
 
     @Override

@@ -1,12 +1,9 @@
 package org.torusresearch.fetchnodedetails.types;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
-
 import okhttp3.Call;
 import okhttp3.Callback;
 import okhttp3.MediaType;
@@ -14,13 +11,14 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.internal.http2.Header;
+import org.jetbrains.annotations.NotNull;
 
 public class APIUtils {
     public static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
-    private static final OkHttpClient client = new OkHttpClient().newBuilder().writeTimeout(10, TimeUnit.SECONDS).build();
+    private static final OkHttpClient client =
+            new OkHttpClient().newBuilder().writeTimeout(10, TimeUnit.SECONDS).build();
 
-    private APIUtils() {
-    }
+    private APIUtils() {}
 
     public static Callback toCallback(CompletableFuture<String> future) {
         return new Callback() {
